@@ -1,0 +1,715 @@
+<html>
+<head>
+<title>index.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #080808;}
+.s1 { color: #174ad4;}
+.s2 { color: #0033b3;}
+.s3 { color: #067d17;}
+.s4 { color: #8c8c8c; font-style: italic;}
+.s5 { color: #174be6;}
+</style>
+</head>
+<body bgcolor="#ffffff">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#c0c0c0" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+index.html</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;!doctype </span><span class="s1">html</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">html </span><span class="s1">lang</span><span class="s3">=&quot;en&quot;</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">head</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">meta </span><span class="s1">charset</span><span class="s3">=&quot;UTF-8&quot;</span><span class="s0">/&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">title</span><span class="s0">&gt;GIS Dashboard – India Lat/Lon Checker&lt;/</span><span class="s2">title</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">link</span>
+        <span class="s1">rel</span><span class="s3">=&quot;stylesheet&quot;</span>
+        <span class="s1">href</span><span class="s3">=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.css&quot;</span>
+    <span class="s0">/&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">style</span><span class="s0">&gt;</span>
+        <span class="s0">* { box-sizing: border-box; }</span>
+
+        <span class="s0">/* 🔹 map ঠিকঠাক দেখানোর জন্য height সেট */</span>
+        <span class="s0">html, body {</span>
+            <span class="s0">height: 100%;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">body {</span>
+            <span class="s0">margin: 0;</span>
+            <span class="s0">font-family: &quot;Segoe UI&quot;, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;</span>
+            <span class="s0">background: linear-gradient(135deg, #e0f2ff, #f5fbff);</span>
+            <span class="s0">height: 100vh;</span>
+            <span class="s0">display: flex;</span>
+            <span class="s0">overflow: hidden;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.sidebar {</span>
+            <span class="s0">width: 320px;</span>
+            <span class="s0">background: #f8fbffdd;</span>
+            <span class="s0">backdrop-filter: blur(8px);</span>
+            <span class="s0">border-right: 1px solid #cbd5e1;</span>
+            <span class="s0">padding: 20px;</span>
+            <span class="s0">overflow-y: auto;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">/* GIS Dashboard টাইটেল – Yellow highlight */</span>
+        <span class="s0">.logo-title {</span>
+            <span class="s0">font-size: 30px;</span>
+            <span class="s0">font-weight: 700;</span>
+            <span class="s0">color: #1d4ed8;</span>
+            <span class="s0">margin-bottom: 4px;</span>
+            <span class="s0">padding: 10px 12px;</span>
+            <span class="s0">border: 2px solid #ca8a04;</span>
+            <span class="s0">background: #fde047;</span>
+            <span class="s0">border-radius: 10px;</span>
+            <span class="s0">display: inline-block;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.logo-subtitle {</span>
+            <span class="s0">font-size: 12px;</span>
+            <span class="s0">color: #64748b;</span>
+            <span class="s0">margin-bottom: 16px;</span>
+        <span class="s0">}</span>
+
+       <span class="s0">/* 🔰 সব টুল box – হালকা সবুজ + AI Green Text */</span>
+<span class="s0">.section {</span>
+    <span class="s0">background: #E40078;              /* হালকা সবুজ ব্যাকগ্রাউন্ড */</span>
+    <span class="s0">border: 1px solid #22c55e;        /* সবুজ বর্ডার */</span>
+    <span class="s0">border-radius: 14px;</span>
+    <span class="s0">padding: 14px 14px 16px;</span>
+    <span class="s0">margin-bottom: 16px;</span>
+    <span class="s0">box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);</span>
+    <span class="s0">color: #E40078;                   /* AI ডার্ক গ্রিন টেক্সট */</span>
+<span class="s0">}</span>
+
+
+        <span class="s0">.section h3 {</span>
+            <span class="s0">margin: 0 0 8px 0;</span>
+            <span class="s0">font-size: 15px;</span>
+            <span class="s0">font-weight: 600;</span>
+            <span class="s0">color: #0f172a;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">label {</span>
+            <span class="s0">display: block;</span>
+            <span class="s0">font-size: 12px;</span>
+            <span class="s0">font-weight: 500;</span>
+            <span class="s0">margin-bottom: 3px;</span>
+            <span class="s0">color: #475569;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">input[type=&quot;text&quot;],</span>
+        <span class="s0">input[type=&quot;file&quot;],</span>
+        <span class="s0">input[type=&quot;number&quot;] {</span>
+            <span class="s0">width: 100%;</span>
+            <span class="s0">padding: 8px 9px;</span>
+            <span class="s0">border-radius: 9px;</span>
+            <span class="s0">border: 1px solid #d1d5db;</span>
+            <span class="s0">font-size: 13px;</span>
+            <span class="s0">margin-bottom: 9px;</span>
+            <span class="s0">background: #f9fafb;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">input[type=&quot;text&quot;]:focus,</span>
+        <span class="s0">input[type=&quot;file&quot;]:focus,</span>
+        <span class="s0">input[type=&quot;number&quot;]:focus {</span>
+            <span class="s0">outline: none;</span>
+            <span class="s0">border-color: #2563eb;</span>
+            <span class="s0">box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.2);</span>
+        <span class="s0">}</span>
+
+        <span class="s0">button {</span>
+            <span class="s0">width: 100%;</span>
+            <span class="s0">padding: 9px 12px;</span>
+            <span class="s0">border-radius: 9px;</span>
+            <span class="s0">border: none;</span>
+            <span class="s0">background: #2563eb;</span>
+            <span class="s0">color: #ffffff;</span>
+            <span class="s0">font-size: 13px;</span>
+            <span class="s0">font-weight: 600;</span>
+            <span class="s0">cursor: pointer;</span>
+            <span class="s0">transition: background 0.2s, transform 0.1s;</span>
+            <span class="s0">margin-top: 4px;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">button:hover { background: #1d4ed8; }</span>
+        <span class="s0">button:active { transform: scale(0.98); }</span>
+
+        <span class="s0">.msg {</span>
+            <span class="s0">margin-top: 8px;</span>
+            <span class="s0">font-size: 12px;</span>
+            <span class="s0">padding: 8px 9px;</span>
+            <span class="s0">border-radius: 8px;</span>
+            <span class="s0">background: #e0ecff;</span>
+            <span class="s0">color: #1d4ed8;</span>
+            <span class="s0">border-left: 3px solid #2563eb;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.little-help {</span>
+            <span class="s0">font-size: 11px;</span>
+            <span class="s0">color: #6b7280;</span>
+            <span class="s0">margin-top: 4px;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.download-links a {</span>
+            <span class="s0">display: block;</span>
+            <span class="s0">font-size: 13px;</span>
+            <span class="s0">color: #2563eb;</span>
+            <span class="s0">text-decoration: none;</span>
+            <span class="s0">margin-top: 6px;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.download-links a:hover { text-decoration: underline; }</span>
+
+        <span class="s0">.main {</span>
+            <span class="s0">flex: 1;</span>
+            <span class="s0">display: flex;</span>
+            <span class="s0">flex-direction: column;</span>
+            <span class="s0">overflow: hidden;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">/* header bar – #00008B dark blue */</span>
+        <span class="s0">.topbar {</span>
+            <span class="s0">padding: 12px 20px;</span>
+            <span class="s0">background: #00008B;</span>
+            <span class="s0">border-bottom: 1px solid #020617;</span>
+            <span class="s0">display: flex;</span>
+            <span class="s0">align-items: center;</span>
+            <span class="s0">justify-content: space-between;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.topbar-title {</span>
+            <span class="s0">font-size: 16px;</span>
+            <span class="s0">font-weight: 600;</span>
+            <span class="s0">color: #e5e7eb;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.topbar-sub {</span>
+            <span class="s0">font-size: 12px;</span>
+            <span class="s0">color: #9ca3af;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">/* Logged in + Logout highlight */</span>
+        <span class="s0">.user-info {</span>
+            <span class="s0">font-size: 15px;</span>
+            <span class="s0">color: #950606;</span>
+            <span class="s0">font-weight: 900;</span>
+            <span class="s0">border: 2px solid #950606;</span>
+            <span class="s0">padding: 6px 10px;</span>
+            <span class="s0">background: #ffe5e5;</span>
+            <span class="s0">border-radius: 6px;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.user-info a {</span>
+            <span class="s0">color: #950606;</span>
+            <span class="s0">font-weight: 900;</span>
+            <span class="s0">margin-left: 10px;</span>
+            <span class="s0">font-size: 15px;</span>
+            <span class="s0">text-decoration: none;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.user-info a:hover {</span>
+            <span class="s0">text-decoration: underline;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">/* 🔹 map container – full height */</span>
+        <span class="s0">#map {</span>
+            <span class="s0">flex: 1;</span>
+            <span class="s0">height: 100%;</span>
+            <span class="s0">min-height: 300px;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.table-box {</span>
+            <span class="s0">background: #f8fbffdd;</span>
+            <span class="s0">border-top: 1px solid #cbd5e1;</span>
+            <span class="s0">padding: 10px 16px 12px;</span>
+            <span class="s0">max-height: 260px;</span>
+            <span class="s0">overflow-y: auto;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.table-header-row {</span>
+            <span class="s0">display: flex;</span>
+            <span class="s0">align-items: baseline;</span>
+            <span class="s0">justify-content: space-between;</span>
+            <span class="s0">margin-bottom: 6px;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.table-header-row h3 {</span>
+            <span class="s0">margin: 0;</span>
+            <span class="s0">font-size: 14px;</span>
+            <span class="s0">font-weight: 600;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.table-count {</span>
+            <span class="s0">font-size: 11px;</span>
+            <span class="s0">color: #6b7280;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">table {</span>
+            <span class="s0">width: 100%;</span>
+            <span class="s0">border-collapse: collapse;</span>
+            <span class="s0">font-size: 11px;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">th, td {</span>
+            <span class="s0">padding: 6px 8px;</span>
+            <span class="s0">text-align: left;</span>
+            <span class="s0">border-bottom: 1px solid #e5e7eb;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">th {</span>
+            <span class="s0">background: #2563eb;</span>
+            <span class="s0">color: #f9fafb;</span>
+            <span class="s0">position: sticky;</span>
+            <span class="s0">top: 0;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">.point-icon {</span>
+            <span class="s0">font-size: 22px;</span>
+            <span class="s0">color: #ef4444;</span>
+            <span class="s0">font-weight: bold;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">@media (max-width: 900px) {</span>
+            <span class="s0">body {</span>
+                <span class="s0">flex-direction: column;</span>
+            <span class="s0">}</span>
+            <span class="s0">.sidebar {</span>
+                <span class="s0">width: 100%;</span>
+                <span class="s0">border-right: none;</span>
+                <span class="s0">border-bottom: 1px solid #cbd5e1;</span>
+                <span class="s0">height: auto;</span>
+            <span class="s0">}</span>
+        <span class="s0">}</span>
+    <span class="s0">&lt;/</span><span class="s2">style</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">head</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">body</span><span class="s0">&gt;</span>
+
+<span class="s4">&lt;!-- SIDEBAR --&gt;</span>
+<span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;sidebar&quot;</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;logo-title&quot;</span><span class="s0">&gt;GIS Dashboard&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;logo-subtitle&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Coordinate Checker&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">form </span><span class="s1">method</span><span class="s3">=&quot;post&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;hidden&quot; </span><span class="s1">name</span><span class="s3">=&quot;form_type&quot; </span><span class="s1">value</span><span class="s3">=&quot;single&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Latitude&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;text&quot; </span><span class="s1">name</span><span class="s3">=&quot;lat&quot; </span><span class="s1">value</span><span class="s3">=&quot;{{ last_lat }}&quot; </span><span class="s1">placeholder</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Longitude&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;text&quot; </span><span class="s1">name</span><span class="s3">=&quot;lon&quot; </span><span class="s1">value</span><span class="s3">=&quot;{{ last_lon }}&quot; </span><span class="s1">placeholder</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;submit&quot;</span><span class="s0">&gt;Validate Point&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">form</span><span class="s0">&gt;</span>
+
+        <span class="s0">{% if message %}</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;msg&quot;</span><span class="s0">&gt;{{ message }}&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">{% endif %}</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- 🔴 Buffer Tool --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Buffer Tool (1–100 km)&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Latitude&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;text&quot; </span><span class="s1">id</span><span class="s3">=&quot;buffer-lat&quot; </span><span class="s1">placeholder</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Longitude&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;text&quot; </span><span class="s1">id</span><span class="s3">=&quot;buffer-lon&quot; </span><span class="s1">placeholder</span><span class="s3">=&quot;&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Buffer Distance (km)&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;number&quot; </span><span class="s1">id</span><span class="s3">=&quot;buffer-radius&quot; </span><span class="s1">min</span><span class="s3">=&quot;1&quot; </span><span class="s1">max</span><span class="s3">=&quot;100&quot; </span><span class="s1">value</span><span class="s3">=&quot;10&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;button&quot; </span><span class="s1">id</span><span class="s3">=&quot;draw-buffer-btn&quot;</span><span class="s0">&gt;Draw Buffer (Red)&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;button&quot; </span><span class="s1">id</span><span class="s3">=&quot;download-buffer-poi-btn&quot;</span><span class="s0">&gt;Download Buffer POI CSV&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;little-help&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">(1–100 km).&lt;</span><span class="s2">br</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">br</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- 🟢 Distance Measure Tool --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Distance Measure&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;button&quot; </span><span class="s1">id</span><span class="s3">=&quot;measure-btn&quot;</span><span class="s0">&gt;Start measuring distance&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;little-help&quot; </span><span class="s1">id</span><span class="s3">=&quot;measure-info&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">br</span><span class="s0">&gt;</span>
+            <span class="s0">Distance will be shown in meters and kilometers.</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Upload CSV (Lat, Lon)&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">form </span><span class="s1">method</span><span class="s3">=&quot;post&quot; </span><span class="s1">enctype</span><span class="s3">=&quot;multipart/form-data&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;hidden&quot; </span><span class="s1">name</span><span class="s3">=&quot;form_type&quot; </span><span class="s1">value</span><span class="s3">=&quot;csv&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;CSV File&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;file&quot; </span><span class="s1">name</span><span class="s3">=&quot;csv_file&quot; </span><span class="s1">accept</span><span class="s3">=&quot;.csv&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;submit&quot;</span><span class="s0">&gt;Upload CSV&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">form</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;little-help&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Upload Shapefile (.zip)&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">form </span><span class="s1">method</span><span class="s3">=&quot;post&quot; </span><span class="s1">enctype</span><span class="s3">=&quot;multipart/form-data&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;hidden&quot; </span><span class="s1">name</span><span class="s3">=&quot;form_type&quot; </span><span class="s1">value</span><span class="s3">=&quot;shapefile&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;ZIP File&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;file&quot; </span><span class="s1">name</span><span class="s3">=&quot;shapefile&quot; </span><span class="s1">accept</span><span class="s3">=&quot;.zip&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;submit&quot;</span><span class="s0">&gt;Upload Shapefile&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">form</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;little-help&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Export Data&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;download-links&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">a </span><span class="s1">href</span><span class="s3">=&quot;/download_all_csv&quot;</span><span class="s0">&gt;⬇ Download ALL points (inside + outside)&lt;/</span><span class="s2">a</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">a </span><span class="s1">href</span><span class="s3">=&quot;/download_wrong_csv&quot;</span><span class="s0">&gt;⬇ Download ONLY outside India points&lt;/</span><span class="s2">a</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+<span class="s4">&lt;!-- MAIN --&gt;</span>
+<span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;main&quot;</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;topbar&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;topbar-title&quot;</span><span class="s0">&gt;GIS MAP&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;topbar-sub&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;user-info&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">Logged in as: {{ masked_phone }}</span>
+            <span class="s0">&lt;</span><span class="s2">a </span><span class="s1">href</span><span class="s3">=&quot;{{ url_for('logout') }}&quot;</span><span class="s0">&gt;Logout&lt;/</span><span class="s2">a</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">id</span><span class="s3">=&quot;map&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;table-box&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;table-header-row&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;All Points&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;table-count&quot;</span><span class="s0">&gt;</span>
+                <span class="s0">Total: {{ points|length }} • Outside India: {{ outside_points|length }}</span>
+            <span class="s0">&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">table</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">tr</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;#&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Lat&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Lon&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Inside India?&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Source&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Time&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;/</span><span class="s2">tr</span><span class="s0">&gt;</span>
+            <span class="s0">{% for p in points %}</span>
+            <span class="s0">&lt;</span><span class="s2">tr</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ loop.index }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ p.lat }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ p.lon }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ &quot;Yes&quot; if p.inside else &quot;No&quot; }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ p.source }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ p.created_at }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;/</span><span class="s2">tr</span><span class="s0">&gt;</span>
+            <span class="s0">{% endfor %}</span>
+        <span class="s0">&lt;/</span><span class="s2">table</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;</span><span class="s2">script </span><span class="s1">src</span><span class="s3">=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.js&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">script</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">script</span><span class="s0">&gt;</span>
+    <span class="s0">const map = L.map('map').setView([22, 80], 5);</span>
+
+    <span class="s0">L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {</span>
+        <span class="s0">attribution: '</span><span class="s5">&amp;copy; </span><span class="s0">OpenStreetMap contributors'</span>
+    <span class="s0">}).addTo(map);</span>
+
+    <span class="s0">const pointIcon = L.divIcon({</span>
+        <span class="s0">html: '&lt;div class=&quot;point-icon&quot;&gt;◉&lt;/div&gt;',</span>
+        <span class="s0">iconSize: [30, 30],</span>
+        <span class="s0">iconAnchor: [15, 15]</span>
+    <span class="s0">});</span>
+
+    <span class="s0">const points = {{ points_json|safe }};</span>
+    <span class="s0">points.forEach((p, index) =&gt; {</span>
+        <span class="s0">if (p.lat === null || p.lon === null) return;</span>
+
+        <span class="s0">const lat = parseFloat(p.lat);</span>
+        <span class="s0">const lon = parseFloat(p.lon);</span>
+        <span class="s0">if (isNaN(lat) || isNaN(lon)) return;</span>
+
+        <span class="s0">const opts = (p.source === &quot;csv&quot;) ? { icon: pointIcon } : {};</span>
+
+        <span class="s0">L.marker([lat, lon], opts).addTo(map)</span>
+            <span class="s0">.bindPopup(</span>
+                <span class="s0">`&lt;b&gt;Point #${index + 1}&lt;/b&gt;&lt;br&gt;</span>
+                 <span class="s0">Lat: ${p.lat}&lt;br&gt;</span>
+                 <span class="s0">Lon: ${p.lon}&lt;br&gt;</span>
+                 <span class="s0">Inside India: ${p.inside ? &quot;Yes&quot; : &quot;No&quot;}&lt;br&gt;</span>
+                 <span class="s0">Source: ${p.source}&lt;br&gt;</span>
+                 <span class="s0">Time: ${p.created_at}`</span>
+            <span class="s0">);</span>
+    <span class="s0">});</span>
+
+    <span class="s0">const shpData = {{ shapefile_json|safe }};</span>
+    <span class="s0">if (shpData &amp;&amp; shpData.type) {</span>
+        <span class="s0">const layer = L.geoJSON(shpData, {</span>
+            <span class="s0">style: {</span>
+                <span class="s0">color: &quot;#16a34a&quot;,</span>
+                <span class="s0">weight: 2,</span>
+                <span class="s0">fillOpacity: 0.08</span>
+            <span class="s0">}</span>
+        <span class="s0">}).addTo(map);</span>
+        <span class="s0">try {</span>
+            <span class="s0">map.fitBounds(layer.getBounds());</span>
+        <span class="s0">} catch (e) {</span>
+            <span class="s0">console.log(&quot;fitBounds error:&quot;, e);</span>
+        <span class="s0">}</span>
+    <span class="s0">}</span>
+
+    <span class="s0">// ===================== DISTANCE MEASURE TOOL (STATE) =====================</span>
+
+    <span class="s0">let measureActive = false;</span>
+    <span class="s0">let measurePoints = [];</span>
+    <span class="s0">let measureLayerGroup = L.layerGroup().addTo(map);</span>
+
+    <span class="s0">const measureBtn = document.getElementById('measure-btn');</span>
+    <span class="s0">const measureInfo = document.getElementById('measure-info');</span>
+
+    <span class="s0">function clearMeasure() {</span>
+        <span class="s0">measurePoints = [];</span>
+        <span class="s0">measureLayerGroup.clearLayers();</span>
+    <span class="s0">}</span>
+
+    <span class="s0">function formatDistance(meters) {</span>
+        <span class="s0">const km = meters / 1000;</span>
+        <span class="s0">return {</span>
+            <span class="s0">meters: meters.toFixed(0),</span>
+            <span class="s0">km: km.toFixed(3)</span>
+        <span class="s0">};</span>
+    <span class="s0">}</span>
+
+    <span class="s0">function handleMeasureClick(latlng) {</span>
+        <span class="s0">measurePoints.push(latlng);</span>
+
+        <span class="s0">L.circleMarker(latlng, {</span>
+            <span class="s0">radius: 5,</span>
+            <span class="s0">color: &quot;#f97316&quot;,</span>
+            <span class="s0">fillColor: &quot;#fed7aa&quot;,</span>
+            <span class="s0">fillOpacity: 0.9,</span>
+            <span class="s0">weight: 2</span>
+        <span class="s0">}).addTo(measureLayerGroup);</span>
+
+        <span class="s0">if (measurePoints.length === 2) {</span>
+            <span class="s0">const p1 = measurePoints[0];</span>
+            <span class="s0">const p2 = measurePoints[1];</span>
+
+            <span class="s0">const dMeters = map.distance(p1, p2);</span>
+            <span class="s0">const d = formatDistance(dMeters);</span>
+
+            <span class="s0">L.polyline([p1, p2], {</span>
+                <span class="s0">color: &quot;#f97316&quot;,</span>
+                <span class="s0">weight: 3,</span>
+                <span class="s0">dashArray: &quot;6 4&quot;</span>
+            <span class="s0">}).addTo(measureLayerGroup);</span>
+
+            <span class="s0">L.popup()</span>
+                <span class="s0">.setLatLng(p2)</span>
+                <span class="s0">.setContent(</span>
+                    <span class="s0">`&lt;b&gt;Distance&lt;/b&gt;&lt;br&gt;</span>
+                     <span class="s0">${d.meters} m&lt;br&gt;</span>
+                     <span class="s0">${d.km} km`</span>
+                <span class="s0">)</span>
+                <span class="s0">.openOn(map);</span>
+
+            <span class="s0">if (measureInfo) {</span>
+                <span class="s0">measureInfo.innerHTML =</span>
+                    <span class="s0">`Distance: &lt;b&gt;${d.meters} m&lt;/b&gt; (≈ &lt;b&gt;${d.km} km&lt;/b&gt;)&lt;br&gt;` +</span>
+                    <span class="s0">`&lt;span style=&quot;font-size:11px; color:#6b7280;&quot;&gt;Click &quot;Start measuring distance&quot; to reset.&lt;/span&gt;`;</span>
+            <span class="s0">}</span>
+
+            <span class="s0">measureActive = false;</span>
+            <span class="s0">if (measureBtn) {</span>
+                <span class="s0">measureBtn.textContent = &quot;Start measuring distance again&quot;;</span>
+            <span class="s0">}</span>
+        <span class="s0">}</span>
+    <span class="s0">}</span>
+
+    <span class="s0">if (measureBtn) {</span>
+        <span class="s0">measureBtn.addEventListener('click', function () {</span>
+            <span class="s0">if (!measureActive) {</span>
+                <span class="s0">measureActive = true;</span>
+                <span class="s0">clearMeasure();</span>
+                <span class="s0">measureBtn.textContent = &quot;Click 2 points on map&quot;;</span>
+                <span class="s0">if (measureInfo) {</span>
+                    <span class="s0">measureInfo.innerHTML = &quot;Now click first and second point on the map to measure distance.&quot;;</span>
+                <span class="s0">}</span>
+            <span class="s0">} else {</span>
+                <span class="s0">measureActive = false;</span>
+                <span class="s0">clearMeasure();</span>
+                <span class="s0">measureBtn.textContent = &quot;Start measuring distance&quot;;</span>
+                <span class="s0">if (measureInfo) {</span>
+                    <span class="s0">measureInfo.innerHTML =</span>
+                        <span class="s0">&quot;Click “Start measuring distance”, then click any two points on the map.&lt;br&gt;&quot; +</span>
+                        <span class="s0">&quot;Distance will be shown in meters and kilometers.&quot;;</span>
+                <span class="s0">}</span>
+            <span class="s0">}</span>
+        <span class="s0">});</span>
+    <span class="s0">}</span>
+
+    <span class="s0">// ===================== MAP CLICK =&gt; WEATHER POPUP + MEASURE =====================</span>
+
+    <span class="s0">let clickMarker = null;</span>
+
+    <span class="s0">map.on('click', function (e) {</span>
+        <span class="s0">const lat = e.latlng.lat.toFixed(5);</span>
+        <span class="s0">const lon = e.latlng.lng.toFixed(5);</span>
+
+        <span class="s0">if (measureActive) {</span>
+            <span class="s0">handleMeasureClick(e.latlng);</span>
+            <span class="s0">return;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">if (clickMarker) {</span>
+            <span class="s0">map.removeLayer(clickMarker);</span>
+        <span class="s0">}</span>
+
+        <span class="s0">clickMarker = L.marker(e.latlng).addTo(map);</span>
+        <span class="s0">clickMarker.bindPopup(</span>
+            <span class="s0">`&lt;b&gt;Lat:&lt;/b&gt; ${lat}&lt;br&gt;</span>
+             <span class="s0">&lt;b&gt;Lon:&lt;/b&gt; ${lon}&lt;br&gt;</span>
+             <span class="s0">&lt;i&gt;Loading weather...&lt;/i&gt;`</span>
+        <span class="s0">).openPopup();</span>
+
+        <span class="s0">fetch(`/api/weather?lat=${lat}&amp;lon=${lon}`)</span>
+            <span class="s0">.then(resp =&gt; resp.json())</span>
+            <span class="s0">.then(data =&gt; {</span>
+                <span class="s0">if (data.error) {</span>
+                    <span class="s0">console.error(&quot;Weather error:&quot;, data);</span>
+                    <span class="s0">let extra = &quot;&quot;;</span>
+                    <span class="s0">if (data.status_code) {</span>
+                        <span class="s0">extra = `&lt;br&gt;&lt;small&gt;Status: ${data.status_code}&lt;/small&gt;`;</span>
+                    <span class="s0">}</span>
+                    <span class="s0">clickMarker.setPopupContent(</span>
+                        <span class="s0">`&lt;b&gt;Lat:&lt;/b&gt; ${lat}&lt;br&gt;</span>
+                         <span class="s0">&lt;b&gt;Lon:&lt;/b&gt; ${lon}&lt;br&gt;</span>
+                         <span class="s0">&lt;span style=&quot;color:#b91c1c&quot;&gt;${data.error}&lt;/span&gt;${extra}`</span>
+                    <span class="s0">);</span>
+                    <span class="s0">return;</span>
+                <span class="s0">}</span>
+
+                <span class="s0">const humLine = (data.humidity !== null &amp;&amp; data.humidity !== undefined)</span>
+                    <span class="s0">? `&lt;br&gt;&lt;b&gt;Humidity:&lt;/b&gt; ${data.humidity}%`</span>
+                    <span class="s0">: &quot;&quot;;</span>
+
+                <span class="s0">clickMarker.setPopupContent(</span>
+                    <span class="s0">`&lt;b&gt;Lat:&lt;/b&gt; ${lat}&lt;br&gt;</span>
+                     <span class="s0">&lt;b&gt;Lon:&lt;/b&gt; ${lon}&lt;br&gt;</span>
+                     <span class="s0">&lt;b&gt;Weather:&lt;/b&gt; ${data.description}&lt;br&gt;</span>
+                     <span class="s0">&lt;b&gt;Temp:&lt;/b&gt; ${data.temp_c} °C${humLine}&lt;br&gt;</span>
+                     <span class="s0">&lt;b&gt;Wind:&lt;/b&gt; ${data.wind_speed} km/h`</span>
+                <span class="s0">);</span>
+            <span class="s0">})</span>
+            <span class="s0">.catch(err =&gt; {</span>
+                <span class="s0">console.error(&quot;Fetch error:&quot;, err);</span>
+                <span class="s0">clickMarker.setPopupContent(</span>
+                    <span class="s0">`&lt;b&gt;Lat:&lt;/b&gt; ${lat}&lt;br&gt;</span>
+                     <span class="s0">&lt;b&gt;Lon:&lt;/b&gt; ${lon}&lt;br&gt;</span>
+                     <span class="s0">&lt;span style=&quot;color:#b91c1c&quot;&gt;Weather load failed.&lt;/span&gt;`</span>
+                <span class="s0">);</span>
+            <span class="s0">});</span>
+    <span class="s0">});</span>
+
+    <span class="s0">// ===================== BUFFER TOOL (RED CIRCLE) =====================</span>
+
+    <span class="s0">let bufferLayer = null;</span>
+
+    <span class="s0">function validateBufferInputs() {</span>
+        <span class="s0">const latStr = document.getElementById('buffer-lat').value.trim();</span>
+        <span class="s0">const lonStr = document.getElementById('buffer-lon').value.trim();</span>
+        <span class="s0">const radiusStr = document.getElementById('buffer-radius').value.trim();</span>
+
+        <span class="s0">if (!latStr || !lonStr || !radiusStr) {</span>
+            <span class="s0">alert(&quot;Please enter latitude, longitude and buffer distance.&quot;);</span>
+            <span class="s0">return null;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">const lat = parseFloat(latStr);</span>
+        <span class="s0">const lon = parseFloat(lonStr);</span>
+        <span class="s0">const radiusKm = parseFloat(radiusStr);</span>
+
+        <span class="s0">if (isNaN(lat) || isNaN(lon)) {</span>
+            <span class="s0">alert(&quot;Latitude and Longitude must be numeric.&quot;);</span>
+            <span class="s0">return null;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">if (isNaN(radiusKm)) {</span>
+            <span class="s0">alert(&quot;Buffer distance must be numeric.&quot;);</span>
+            <span class="s0">return null;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">if (radiusKm &lt; 1 || radiusKm &gt; 100) {</span>
+            <span class="s0">alert(&quot;Buffer distance must be between 1 and 100 km.&quot;);</span>
+            <span class="s0">return null;</span>
+        <span class="s0">}</span>
+
+        <span class="s0">return { lat, lon, radiusKm };</span>
+    <span class="s0">}</span>
+
+    <span class="s0">function drawBufferCircle() {</span>
+        <span class="s0">const vals = validateBufferInputs();</span>
+        <span class="s0">if (!vals) return;</span>
+
+        <span class="s0">const { lat, lon, radiusKm } = vals;</span>
+        <span class="s0">const radiusMeters = radiusKm * 1000;</span>
+
+        <span class="s0">if (bufferLayer) {</span>
+            <span class="s0">map.removeLayer(bufferLayer);</span>
+        <span class="s0">}</span>
+
+        <span class="s0">bufferLayer = L.circle([lat, lon], {</span>
+            <span class="s0">radius: radiusMeters,</span>
+            <span class="s0">color: &quot;#ef4444&quot;,</span>
+            <span class="s0">fillColor: &quot;#ef4444&quot;,</span>
+            <span class="s0">fillOpacity: 0.2,</span>
+            <span class="s0">weight: 2</span>
+        <span class="s0">}).addTo(map);</span>
+
+        <span class="s0">try {</span>
+            <span class="s0">map.fitBounds(bufferLayer.getBounds(), { padding: [20, 20] });</span>
+        <span class="s0">} catch (e) {</span>
+            <span class="s0">map.setView([lat, lon], 10);</span>
+        <span class="s0">}</span>
+    <span class="s0">}</span>
+
+    <span class="s0">document.getElementById('draw-buffer-btn').addEventListener('click', drawBufferCircle);</span>
+
+    <span class="s0">// ===================== BUFFER POI CSV DOWNLOAD =====================</span>
+
+    <span class="s0">document.getElementById('download-buffer-poi-btn').addEventListener('click', function () {</span>
+        <span class="s0">const vals = validateBufferInputs();</span>
+        <span class="s0">if (!vals) return;</span>
+
+        <span class="s0">const { lat, lon, radiusKm } = vals;</span>
+        <span class="s0">const url = `/download_buffer_pois?lat=${encodeURIComponent(lat)}&amp;lon=${encodeURIComponent(lon)}&amp;radius_km=${encodeURIComponent(radiusKm)}`;</span>
+        <span class="s0">window.location.href = url;</span>
+    <span class="s0">});</span>
+<span class="s0">&lt;/</span><span class="s2">script</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">body</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">html</span><span class="s0">&gt;</span></pre>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<html>
+<head>
+<title>dashboard.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #080808;}
+.s1 { color: #174ad4;}
+.s2 { color: #0033b3;}
+.s3 { color: #067d17;}
+.s4 { color: #8c8c8c; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#ffffff">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#c0c0c0" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+dashboard.html</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;!doctype </span><span class="s1">html</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">html </span><span class="s1">lang</span><span class="s3">=&quot;en&quot;</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">head</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">meta </span><span class="s1">charset</span><span class="s3">=&quot;UTF-8&quot;</span><span class="s0">/&gt;</span>
+<span class="s0">&lt;</span><span class="s2">title</span><span class="s0">&gt;GIS Dashboard – India Lat/Lon Checker&lt;/</span><span class="s2">title</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;</span><span class="s2">link </span><span class="s1">rel</span><span class="s3">=&quot;stylesheet&quot; </span><span class="s1">href</span><span class="s3">=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.css&quot;</span><span class="s0">/&gt;</span>
+
+<span class="s0">&lt;</span><span class="s2">style</span><span class="s0">&gt;</span>
+<span class="s0">* { box-sizing: border-box; }</span>
+
+<span class="s0">body {</span>
+    <span class="s0">margin: 0;</span>
+    <span class="s0">font-family: &quot;Segoe UI&quot;, system-ui, sans-serif;</span>
+    <span class="s0">background: linear-gradient(135deg, #e0f2ff, #f5fbff);</span>
+    <span class="s0">height: 100vh;</span>
+    <span class="s0">display: flex;</span>
+    <span class="s0">overflow: hidden;</span>
+<span class="s0">}</span>
+
+<span class="s0">/* ✅ UPDATED: GIS Dashboard Yellow Highlight */</span>
+<span class="s0">.logo-title {</span>
+    <span class="s0">font-size: 22px;</span>
+    <span class="s0">font-weight: 800;</span>
+    <span class="s0">color: #1e3a8a;</span>
+    <span class="s0">margin-bottom: 6px;</span>
+    <span class="s0">padding: 8px 14px;</span>
+    <span class="s0">background: #fef9c3;</span>
+    <span class="s0">border: 2px solid #facc15;</span>
+    <span class="s0">border-radius: 10px;</span>
+    <span class="s0">display: inline-block;</span>
+<span class="s0">}</span>
+
+<span class="s0">/* Subtitle same as before */</span>
+<span class="s0">.logo-subtitle {</span>
+    <span class="s0">font-size: 12px;</span>
+    <span class="s0">color: #64748b;</span>
+    <span class="s0">margin-bottom: 14px;</span>
+<span class="s0">}</span>
+
+<span class="s0">/* Sidebar box */</span>
+<span class="s0">.sidebar {</span>
+    <span class="s0">width: 320px;</span>
+    <span class="s0">background: #f8fbffdd;</span>
+    <span class="s0">backdrop-filter: blur(8px);</span>
+    <span class="s0">border-right: 1px solid #cbd5e1;</span>
+    <span class="s0">padding: 20px;</span>
+    <span class="s0">overflow-y: auto;</span>
+<span class="s0">}</span>
+
+<span class="s0">/* ✅ UPDATED: All Tool Sections Light Green */</span>
+<span class="s0">.section {</span>
+    <span class="s0">background: #ecfdf5 !important;</span>
+    <span class="s0">border: 1px solid #86efac !important;</span>
+    <span class="s0">border-radius: 14px;</span>
+    <span class="s0">padding: 14px 14px 16px;</span>
+    <span class="s0">margin-bottom: 16px;</span>
+    <span class="s0">box-shadow: 0 3px 10px rgba(15,23,42,0.06);</span>
+<span class="s0">}</span>
+
+<span class="s0">.section h3 {</span>
+    <span class="s0">margin: 0 0 8px 0;</span>
+    <span class="s0">font-size: 15px;</span>
+    <span class="s0">font-weight: 600;</span>
+    <span class="s0">color: #0f172a;</span>
+<span class="s0">}</span>
+
+<span class="s0">label {</span>
+    <span class="s0">display: block;</span>
+    <span class="s0">font-size: 12px;</span>
+    <span class="s0">font-weight: 500;</span>
+    <span class="s0">margin-bottom: 3px;</span>
+    <span class="s0">color: #475569;</span>
+<span class="s0">}</span>
+
+<span class="s0">/* Inputs */</span>
+<span class="s0">input[type=&quot;text&quot;], input[type=&quot;file&quot;], input[type=&quot;number&quot;] {</span>
+    <span class="s0">width: 100%;</span>
+    <span class="s0">padding: 8px 9px;</span>
+    <span class="s0">border-radius: 9px;</span>
+    <span class="s0">border: 1px solid #d1d5db;</span>
+    <span class="s0">font-size: 13px;</span>
+    <span class="s0">margin-bottom: 9px;</span>
+    <span class="s0">background: #f9fafb;</span>
+<span class="s0">}</span>
+
+<span class="s0">/* Buttons */</span>
+<span class="s0">button {</span>
+    <span class="s0">width: 100%;</span>
+    <span class="s0">padding: 9px 12px;</span>
+    <span class="s0">border-radius: 9px;</span>
+    <span class="s0">border: none;</span>
+    <span class="s0">background: #2563eb;</span>
+    <span class="s0">color: white;</span>
+    <span class="s0">font-size: 13px;</span>
+    <span class="s0">cursor: pointer;</span>
+    <span class="s0">margin-top: 4px;</span>
+<span class="s0">}</span>
+<span class="s0">button:hover { background: #1d4ed8; }</span>
+
+<span class="s0">/* MAIN */</span>
+<span class="s0">.main {</span>
+    <span class="s0">flex: 1;</span>
+    <span class="s0">display: flex;</span>
+    <span class="s0">flex-direction: column;</span>
+    <span class="s0">overflow: hidden;</span>
+<span class="s0">}</span>
+
+<span class="s0">.topbar {</span>
+    <span class="s0">padding: 12px 20px;</span>
+    <span class="s0">background: #f8fbffdd;</span>
+    <span class="s0">border-bottom: 1px solid #cbd5e1;</span>
+    <span class="s0">display: flex;</span>
+    <span class="s0">align-items: center;</span>
+    <span class="s0">justify-content: space-between;</span>
+<span class="s0">}</span>
+
+<span class="s0">#map { flex: 1; }</span>
+
+<span class="s0">/* Table box */</span>
+<span class="s0">.table-box {</span>
+    <span class="s0">background: #f8fbffdd;</span>
+    <span class="s0">border-top: 1px solid #cbd5e1;</span>
+    <span class="s0">padding: 10px 16px 12px;</span>
+    <span class="s0">max-height: 260px;</span>
+    <span class="s0">overflow-y: auto;</span>
+<span class="s0">}</span>
+
+<span class="s0">table { width: 100%; border-collapse: collapse; font-size: 11px; }</span>
+<span class="s0">th, td { padding: 6px 8px; border-bottom: 1px solid #e5e7eb; }</span>
+<span class="s0">th {</span>
+    <span class="s0">background: #2563eb;</span>
+    <span class="s0">color: white;</span>
+    <span class="s0">position: sticky;</span>
+    <span class="s0">top: 0;</span>
+<span class="s0">}</span>
+<span class="s0">.point-icon { font-size: 22px; color: #ef4444; font-weight: bold; }</span>
+<span class="s0">&lt;/</span><span class="s2">style</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">head</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;</span><span class="s2">body</span><span class="s0">&gt;</span>
+
+<span class="s4">&lt;!-- SIDEBAR --&gt;</span>
+<span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;sidebar&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;logo-title&quot;</span><span class="s0">&gt;GIS Dashboard&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;logo-subtitle&quot;</span><span class="s0">&gt;Lat/Lon validation • CSV • Shapefile overlay&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- Coordinate Checker --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Coordinate Checker&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">form </span><span class="s1">method</span><span class="s3">=&quot;post&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;hidden&quot; </span><span class="s1">name</span><span class="s3">=&quot;form_type&quot; </span><span class="s1">value</span><span class="s3">=&quot;single&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Latitude&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;text&quot; </span><span class="s1">name</span><span class="s3">=&quot;lat&quot; </span><span class="s1">value</span><span class="s3">=&quot;{{ last_lat }}&quot; </span><span class="s1">placeholder</span><span class="s3">=&quot;e.g. 23.5&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Longitude&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;text&quot; </span><span class="s1">name</span><span class="s3">=&quot;lon&quot; </span><span class="s1">value</span><span class="s3">=&quot;{{ last_lon }}&quot; </span><span class="s1">placeholder</span><span class="s3">=&quot;e.g. 87.3&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;submit&quot;</span><span class="s0">&gt;Validate Point&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">form</span><span class="s0">&gt;</span>
+
+        <span class="s0">{% if message %}</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;msg&quot;</span><span class="s0">&gt;{{ message }}&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">{% endif %}</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- Buffer Tool --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Buffer Tool (1–100 km)&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Latitude&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;text&quot; </span><span class="s1">id</span><span class="s3">=&quot;buffer-lat&quot; </span><span class="s1">placeholder</span><span class="s3">=&quot;e.g. 22.5726&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Longitude&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;text&quot; </span><span class="s1">id</span><span class="s3">=&quot;buffer-lon&quot; </span><span class="s1">placeholder</span><span class="s3">=&quot;e.g. 88.3639&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;Buffer Distance (km)&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;number&quot; </span><span class="s1">id</span><span class="s3">=&quot;buffer-radius&quot; </span><span class="s1">min</span><span class="s3">=&quot;1&quot; </span><span class="s1">max</span><span class="s3">=&quot;100&quot; </span><span class="s1">value</span><span class="s3">=&quot;10&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;button&quot; </span><span class="s1">id</span><span class="s3">=&quot;draw-buffer-btn&quot;</span><span class="s0">&gt;Draw Buffer (Red)&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;button&quot; </span><span class="s1">id</span><span class="s3">=&quot;download-buffer-poi-btn&quot;</span><span class="s0">&gt;Download Buffer POI CSV&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- Distance Tool --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Distance Measure&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;button&quot; </span><span class="s1">id</span><span class="s3">=&quot;measure-btn&quot;</span><span class="s0">&gt;Start measuring distance&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- Upload CSV --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Upload CSV (Lat, Lon)&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">form </span><span class="s1">method</span><span class="s3">=&quot;post&quot; </span><span class="s1">enctype</span><span class="s3">=&quot;multipart/form-data&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;hidden&quot; </span><span class="s1">name</span><span class="s3">=&quot;form_type&quot; </span><span class="s1">value</span><span class="s3">=&quot;csv&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;CSV File&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;file&quot; </span><span class="s1">name</span><span class="s3">=&quot;csv_file&quot; </span><span class="s1">accept</span><span class="s3">=&quot;.csv&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;submit&quot;</span><span class="s0">&gt;Upload CSV&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">form</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- Upload Shapefile --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;section&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">h3</span><span class="s0">&gt;Upload Shapefile (.zip)&lt;/</span><span class="s2">h3</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">form </span><span class="s1">method</span><span class="s3">=&quot;post&quot; </span><span class="s1">enctype</span><span class="s3">=&quot;multipart/form-data&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;hidden&quot; </span><span class="s1">name</span><span class="s3">=&quot;form_type&quot; </span><span class="s1">value</span><span class="s3">=&quot;shapefile&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;</span><span class="s2">label</span><span class="s0">&gt;ZIP File&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;file&quot; </span><span class="s1">name</span><span class="s3">=&quot;shapefile&quot; </span><span class="s1">accept</span><span class="s3">=&quot;.zip&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">type</span><span class="s3">=&quot;submit&quot;</span><span class="s0">&gt;Upload Shapefile&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">form</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+<span class="s4">&lt;!-- MAIN --&gt;</span>
+<span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;main&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;topbar&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;topbar-title&quot;</span><span class="s0">&gt;Interactive Map Viewer&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;user-info&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">Logged in as: {{ masked_phone }}</span>
+            <span class="s0">&lt;</span><span class="s2">a </span><span class="s1">href</span><span class="s3">=&quot;{{ url_for('logout') }}&quot;</span><span class="s0">&gt;Logout&lt;/</span><span class="s2">a</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">id</span><span class="s3">=&quot;map&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;table-box&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">table</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">tr</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;#&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Lat&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Lon&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Inside India?&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Source&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">th</span><span class="s0">&gt;Time&lt;/</span><span class="s2">th</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;/</span><span class="s2">tr</span><span class="s0">&gt;</span>
+
+            <span class="s0">{% for p in points %}</span>
+            <span class="s0">&lt;</span><span class="s2">tr</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ loop.index }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ p.lat }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ p.lon }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ &quot;Yes&quot; if p.inside else &quot;No&quot; }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ p.source }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;</span><span class="s2">td</span><span class="s0">&gt;{{ p.created_at }}&lt;/</span><span class="s2">td</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;/</span><span class="s2">tr</span><span class="s0">&gt;</span>
+            <span class="s0">{% endfor %}</span>
+
+        <span class="s0">&lt;/</span><span class="s2">table</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;</span><span class="s2">script </span><span class="s1">src</span><span class="s3">=&quot;https://unpkg.com/leaflet@1.9.4/dist/leaflet.js&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">script</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;</span><span class="s2">script</span><span class="s0">&gt;</span>
+<span class="s0">/* MAP INITIALIZATION */</span>
+<span class="s0">const map = L.map('map').setView([22, 80], 5);</span>
+<span class="s0">L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);</span>
+
+<span class="s0">/* CSV + Manual point display */</span>
+<span class="s0">const pointIcon = L.divIcon({</span>
+    <span class="s0">html: '&lt;div class=&quot;point-icon&quot;&gt;◉&lt;/div&gt;',</span>
+    <span class="s0">iconSize: [30, 30],</span>
+    <span class="s0">iconAnchor: [15, 15]</span>
+<span class="s0">});</span>
+
+<span class="s0">const points = {{ points_json|safe }};</span>
+<span class="s0">points.forEach((p, index) =&gt; {</span>
+    <span class="s0">if (p.lat &amp;&amp; p.lon) {</span>
+        <span class="s0">L.marker([p.lat, p.lon], p.source === &quot;csv&quot; ? {icon: pointIcon} : {})</span>
+            <span class="s0">.addTo(map);</span>
+    <span class="s0">}</span>
+<span class="s0">});</span>
+<span class="s0">&lt;/</span><span class="s2">script</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;/</span><span class="s2">body</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">html</span><span class="s0">&gt;</span></pre>
+</body>
+</html>

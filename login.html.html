@@ -1,0 +1,722 @@
+<html>
+<head>
+<title>login.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #080808;}
+.s1 { color: #174ad4;}
+.s2 { color: #0033b3;}
+.s3 { color: #067d17;}
+.s4 { color: #8c8c8c; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#ffffff">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#c0c0c0" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+login.html</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;!DOCTYPE </span><span class="s1">html</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">html </span><span class="s1">lang</span><span class="s3">=&quot;en&quot;</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">head</span><span class="s0">&gt;</span>
+  <span class="s0">&lt;</span><span class="s2">meta </span><span class="s1">charset</span><span class="s3">=&quot;UTF-8&quot; </span><span class="s0">/&gt;</span>
+  <span class="s0">&lt;</span><span class="s2">title</span><span class="s0">&gt;GeoPortal Login&lt;/</span><span class="s2">title</span><span class="s0">&gt;</span>
+  <span class="s0">&lt;</span><span class="s2">meta </span><span class="s1">name</span><span class="s3">=&quot;viewport&quot; </span><span class="s1">content</span><span class="s3">=&quot;width=device-width, initial-scale=1.0&quot; </span><span class="s0">/&gt;</span>
+
+  <span class="s4">&lt;!-- Google Font --&gt;</span>
+  <span class="s0">&lt;</span><span class="s2">link </span><span class="s1">href</span><span class="s3">=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap&quot; </span><span class="s1">rel</span><span class="s3">=&quot;stylesheet&quot;</span><span class="s0">&gt;</span>
+
+  <span class="s0">&lt;</span><span class="s2">style</span><span class="s0">&gt;</span>
+    <span class="s0">:root {</span>
+      <span class="s0">--bg-dark: #050816;</span>
+      <span class="s0">--primary: #1abc9c;</span>
+      <span class="s0">--primary-soft: rgba(26, 188, 156, 0.15);</span>
+      <span class="s0">--accent: #4fc3f7;</span>
+      <span class="s0">--text: #f5f7fb;</span>
+      <span class="s0">--muted: #9ca3af;</span>
+      <span class="s0">--error: #f97373;</span>
+      <span class="s0">--card-bg: rgba(15, 23, 42, 0.92);</span>
+      <span class="s0">--border-soft: rgba(255, 255, 255, 0.08);</span>
+      <span class="s0">--radius-xl: 24px;</span>
+      <span class="s0">--shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.55);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">* {</span>
+      <span class="s0">margin: 0;</span>
+      <span class="s0">padding: 0;</span>
+      <span class="s0">box-sizing: border-box;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">body {</span>
+      <span class="s0">font-family: &quot;Inter&quot;, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;</span>
+      <span class="s0">background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);</span>
+      <span class="s0">color: var(--text);</span>
+      <span class="s0">min-height: 100vh;</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">justify-content: center;</span>
+      <span class="s0">padding: 24px;</span>
+      <span class="s0">overflow: hidden;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.bg-map {</span>
+      <span class="s0">position: fixed;</span>
+      <span class="s0">inset: -40%;</span>
+      <span class="s0">background:</span>
+        <span class="s0">radial-gradient(circle at 10% 20%, rgba(79, 192, 255, 0.14), transparent 55%),</span>
+        <span class="s0">radial-gradient(circle at 80% 0%, rgba(34, 197, 94, 0.12), transparent 50%),</span>
+        <span class="s0">radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.12), transparent 50%);</span>
+      <span class="s0">opacity: 0.9;</span>
+      <span class="s0">pointer-events: none;</span>
+      <span class="s0">z-index: -2;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.bg-grid {</span>
+      <span class="s0">position: fixed;</span>
+      <span class="s0">inset: 0;</span>
+      <span class="s0">background-image:</span>
+        <span class="s0">linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),</span>
+        <span class="s0">linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);</span>
+      <span class="s0">background-size: 40px 40px;</span>
+      <span class="s0">mask-image: radial-gradient(circle at center, black 0, transparent 72%);</span>
+      <span class="s0">opacity: 0.7;</span>
+      <span class="s0">z-index: -1;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.login-wrapper {</span>
+      <span class="s0">display: grid;</span>
+      <span class="s0">grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);</span>
+      <span class="s0">gap: 40px;</span>
+      <span class="s0">max-width: 1080px;</span>
+      <span class="s0">width: 100%;</span>
+      <span class="s0">align-items: center;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">@media (max-width: 900px) {</span>
+      <span class="s0">.login-wrapper {</span>
+        <span class="s0">grid-template-columns: minmax(0, 1fr);</span>
+        <span class="s0">gap: 28px;</span>
+      <span class="s0">}</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-panel {</span>
+      <span class="s0">position: relative;</span>
+      <span class="s0">padding: 24px 0;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.badge {</span>
+      <span class="s0">display: inline-flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">gap: 8px;</span>
+      <span class="s0">padding: 4px 12px 4px 4px;</span>
+      <span class="s0">border-radius: 999px;</span>
+      <span class="s0">border: 1px solid rgba(148, 163, 184, 0.2);</span>
+      <span class="s0">background: rgba(15, 23, 42, 0.85);</span>
+      <span class="s0">backdrop-filter: blur(16px);</span>
+      <span class="s0">margin-bottom: 18px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.badge-ping {</span>
+      <span class="s0">width: 18px;</span>
+      <span class="s0">height: 18px;</span>
+      <span class="s0">border-radius: 999px;</span>
+      <span class="s0">border: 2px solid rgba(56, 189, 248, 0.6);</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">justify-content: center;</span>
+      <span class="s0">position: relative;</span>
+      <span class="s0">overflow: visible;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.badge-ping::before {</span>
+      <span class="s0">content: &quot;&quot;;</span>
+      <span class="s0">position: absolute;</span>
+      <span class="s0">inset: -6px;</span>
+      <span class="s0">border-radius: inherit;</span>
+      <span class="s0">border: 2px solid rgba(56, 189, 248, 0.3);</span>
+      <span class="s0">opacity: 0.7;</span>
+      <span class="s0">animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.badge-dot {</span>
+      <span class="s0">width: 8px;</span>
+      <span class="s0">height: 8px;</span>
+      <span class="s0">background: #22c55e;</span>
+      <span class="s0">border-radius: 999px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">@keyframes ping {</span>
+      <span class="s0">0% { transform: scale(0.7); opacity: 0.6; }</span>
+      <span class="s0">100% { transform: scale(1.6); opacity: 0; }</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.badge-text {</span>
+      <span class="s0">font-size: 12px;</span>
+      <span class="s0">color: var(--muted);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-title {</span>
+      <span class="s0">font-size: clamp(26px, 3vw, 32px);</span>
+      <span class="s0">font-weight: 600;</span>
+      <span class="s0">line-height: 1.2;</span>
+      <span class="s0">margin-bottom: 10px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-title span {</span>
+      <span class="s0">background: linear-gradient(to right, var(--primary), var(--accent));</span>
+      <span class="s0">-webkit-background-clip: text;</span>
+      <span class="s0">color: transparent;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-subtitle {</span>
+      <span class="s0">font-size: 14px;</span>
+      <span class="s0">color: var(--muted);</span>
+      <span class="s0">max-width: 360px;</span>
+      <span class="s0">line-height: 1.5;</span>
+      <span class="s0">margin-bottom: 22px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-stats {</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">flex-wrap: wrap;</span>
+      <span class="s0">gap: 16px;</span>
+      <span class="s0">margin-bottom: 26px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-pill {</span>
+      <span class="s0">padding: 8px 14px;</span>
+      <span class="s0">border-radius: 999px;</span>
+      <span class="s0">border: 1px solid rgba(148, 163, 184, 0.35);</span>
+      <span class="s0">font-size: 11px;</span>
+      <span class="s0">text-transform: uppercase;</span>
+      <span class="s0">letter-spacing: 0.14em;</span>
+      <span class="s0">color: var(--muted);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-map-card {</span>
+      <span class="s0">position: relative;</span>
+      <span class="s0">margin-top: 10px;</span>
+      <span class="s0">padding: 14px;</span>
+      <span class="s0">border-radius: 20px;</span>
+      <span class="s0">background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 55%),</span>
+                  <span class="s0">radial-gradient(circle at bottom, rgba(16, 185, 129, 0.25), transparent 55%),</span>
+                  <span class="s0">rgba(15, 23, 42, 0.96);</span>
+      <span class="s0">border: 1px solid rgba(148, 163, 184, 0.4);</span>
+      <span class="s0">box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);</span>
+      <span class="s0">overflow: hidden;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-map-header {</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">justify-content: space-between;</span>
+      <span class="s0">margin-bottom: 8px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-map-title {</span>
+      <span class="s0">font-size: 12px;</span>
+      <span class="s0">color: var(--muted);</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">gap: 8px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-map-title-dot {</span>
+      <span class="s0">width: 9px;</span>
+      <span class="s0">height: 9px;</span>
+      <span class="s0">border-radius: 999px;</span>
+      <span class="s0">background: #22c55e;</span>
+      <span class="s0">box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-map-toolbar {</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">gap: 6px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.toolbar-btn {</span>
+      <span class="s0">width: 22px;</span>
+      <span class="s0">height: 22px;</span>
+      <span class="s0">border-radius: 999px;</span>
+      <span class="s0">border: 1px solid rgba(148, 163, 184, 0.5);</span>
+      <span class="s0">background: rgba(15, 23, 42, 0.5);</span>
+      <span class="s0">font-size: 11px;</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">justify-content: center;</span>
+      <span class="s0">cursor: default;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">/* 🔴 hero-map নতুন স্টাইল: শুধু container + overflow hidden */</span>
+    <span class="s0">.hero-map {</span>
+      <span class="s0">position: relative;</span>
+      <span class="s0">height: 180px;</span>
+      <span class="s0">border-radius: 16px;</span>
+      <span class="s0">overflow: hidden;</span>
+      <span class="s0">border: 1px solid rgba(148, 163, 184, 0.4);</span>
+      <span class="s0">background: #020617;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">/* 🔴 iframe পুরো box ভরবে */</span>
+    <span class="s0">.hero-map iframe {</span>
+      <span class="s0">width: 100%;</span>
+      <span class="s0">height: 100%;</span>
+      <span class="s0">border: 0;</span>
+      <span class="s0">display: block;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-map-footer {</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">justify-content: space-between;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">font-size: 11px;</span>
+      <span class="s0">color: var(--muted);</span>
+      <span class="s0">margin-top: 8px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.hero-map-footer strong {</span>
+      <span class="s0">color: var(--text);</span>
+      <span class="s0">font-weight: 500;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.card {</span>
+      <span class="s0">position: relative;</span>
+      <span class="s0">border-radius: var(--radius-xl);</span>
+      <span class="s0">background: var(--card-bg);</span>
+      <span class="s0">border: 1px solid var(--border-soft);</span>
+      <span class="s0">box-shadow: var(--shadow-soft);</span>
+      <span class="s0">padding: 26px 26px 24px;</span>
+      <span class="s0">max-width: 420px;</span>
+      <span class="s0">width: 100%;</span>
+      <span class="s0">backdrop-filter: blur(24px);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.card::before {</span>
+      <span class="s0">content: &quot;&quot;;</span>
+      <span class="s0">position: absolute;</span>
+      <span class="s0">inset: 0;</span>
+      <span class="s0">border-radius: inherit;</span>
+      <span class="s0">border: 1px solid transparent;</span>
+      <span class="s0">background: linear-gradient(120deg, rgba(56, 189, 248, 0.3), rgba(16, 185, 129, 0.2), transparent);</span>
+      <span class="s0">mask-image: linear-gradient(180deg, black, transparent 40%);</span>
+      <span class="s0">opacity: 0.75;</span>
+      <span class="s0">pointer-events: none;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.card-header {</span>
+      <span class="s0">position: relative;</span>
+      <span class="s0">margin-bottom: 18px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.card-logo {</span>
+      <span class="s0">width: 36px;</span>
+      <span class="s0">height: 36px;</span>
+      <span class="s0">border-radius: 12px;</span>
+      <span class="s0">background: radial-gradient(circle at 30% 20%, var(--accent), var(--primary));</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">justify-content: center;</span>
+      <span class="s0">margin-bottom: 10px;</span>
+      <span class="s0">box-shadow: 0 0 18px rgba(96, 165, 250, 0.7);</span>
+      <span class="s0">font-weight: 700;</span>
+      <span class="s0">font-size: 18px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.card-title {</span>
+      <span class="s0">font-size: 20px;</span>
+      <span class="s0">font-weight: 600;</span>
+      <span class="s0">margin-bottom: 4px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.card-subtitle {</span>
+      <span class="s0">font-size: 13px;</span>
+      <span class="s0">color: var(--muted);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.form {</span>
+      <span class="s0">position: relative;</span>
+      <span class="s0">margin-top: 12px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field {</span>
+      <span class="s0">margin-bottom: 14px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-label-row {</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">justify-content: space-between;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">margin-bottom: 6px;</span>
+      <span class="s0">font-size: 12px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-label {</span>
+      <span class="s0">color: #e5e7eb;</span>
+      <span class="s0">font-weight: 500;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-helper {</span>
+      <span class="s0">color: var(--muted);</span>
+      <span class="s0">font-size: 11px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-input-wrap {</span>
+      <span class="s0">position: relative;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-icon {</span>
+      <span class="s0">position: absolute;</span>
+      <span class="s0">inset: 0 auto 0 10px;</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">font-size: 14px;</span>
+      <span class="s0">color: var(--muted);</span>
+      <span class="s0">pointer-events: none;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-input {</span>
+      <span class="s0">width: 100%;</span>
+      <span class="s0">border-radius: 12px;</span>
+      <span class="s0">border: 1px solid rgba(148, 163, 184, 0.45);</span>
+      <span class="s0">background: rgba(15, 23, 42, 0.9);</span>
+      <span class="s0">padding: 10px 12px 10px 32px;</span>
+      <span class="s0">font-size: 13px;</span>
+      <span class="s0">color: var(--text);</span>
+      <span class="s0">outline: none;</span>
+      <span class="s0">transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-input::placeholder {</span>
+      <span class="s0">color: rgba(148, 163, 184, 0.7);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-input:focus {</span>
+      <span class="s0">border-color: var(--accent);</span>
+      <span class="s0">box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7);</span>
+      <span class="s0">background: rgba(15, 23, 42, 1);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.field-row {</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">justify-content: space-between;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">font-size: 12px;</span>
+      <span class="s0">margin-bottom: 14px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.checkbox-wrap {</span>
+      <span class="s0">display: flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">gap: 6px;</span>
+      <span class="s0">cursor: pointer;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.checkbox-wrap input {</span>
+      <span class="s0">width: 14px;</span>
+      <span class="s0">height: 14px;</span>
+      <span class="s0">border-radius: 4px;</span>
+      <span class="s0">accent-color: var(--primary);</span>
+      <span class="s0">cursor: pointer;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.checkbox-wrap span {</span>
+      <span class="s0">color: var(--muted);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.link {</span>
+      <span class="s0">color: var(--accent);</span>
+      <span class="s0">text-decoration: none;</span>
+      <span class="s0">font-size: 12px;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.link:hover {</span>
+      <span class="s0">text-decoration: underline;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.btn-primary {</span>
+      <span class="s0">width: 100%;</span>
+      <span class="s0">border-radius: 999px;</span>
+      <span class="s0">border: none;</span>
+      <span class="s0">outline: none;</span>
+      <span class="s0">padding: 10px 16px;</span>
+      <span class="s0">font-size: 14px;</span>
+      <span class="s0">font-weight: 500;</span>
+      <span class="s0">color: #020617;</span>
+      <span class="s0">background: linear-gradient(135deg, var(--primary), var(--accent));</span>
+      <span class="s0">cursor: pointer;</span>
+      <span class="s0">margin-bottom: 10px;</span>
+      <span class="s0">display: inline-flex;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">justify-content: center;</span>
+      <span class="s0">gap: 8px;</span>
+      <span class="s0">box-shadow: 0 14px 40px rgba(34, 197, 94, 0.35);</span>
+      <span class="s0">transform: translateY(0);</span>
+      <span class="s0">transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.btn-primary:hover {</span>
+      <span class="s0">transform: translateY(-1px);</span>
+      <span class="s0">box-shadow: 0 18px 50px rgba(59, 130, 246, 0.45);</span>
+      <span class="s0">filter: brightness(1.03);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.btn-primary:active {</span>
+      <span class="s0">transform: translateY(0);</span>
+      <span class="s0">box-shadow: 0 10px 28px rgba(15, 23, 42, 0.9);</span>
+      <span class="s0">filter: brightness(0.96);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.btn-spinner {</span>
+      <span class="s0">display: none;</span>
+      <span class="s0">border-radius: 999px;</span>
+      <span class="s0">border: 2px solid rgba(15, 23, 42, 0.4);</span>
+      <span class="s0">border-top-color: #020617;</span>
+      <span class="s0">width: 14px;</span>
+      <span class="s0">height: 14px;</span>
+      <span class="s0">animation: spin 0.6s linear infinite;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">@keyframes spin { to { transform: rotate(360deg); } }</span>
+
+    <span class="s0">.btn-text-loading { display: none; }</span>
+
+    <span class="s0">.card-footer {</span>
+      <span class="s0">margin-top: 6px;</span>
+      <span class="s0">text-align: center;</span>
+      <span class="s0">font-size: 12px;</span>
+      <span class="s0">color: var(--muted);</span>
+      <span class="s0">position: relative;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.card-footer a {</span>
+      <span class="s0">color: var(--accent);</span>
+      <span class="s0">text-decoration: none;</span>
+      <span class="s0">font-weight: 500;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.card-footer a:hover {</span>
+      <span class="s0">text-decoration: underline;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.meta-info {</span>
+      <span class="s0">margin-top: 6px;</span>
+      <span class="s0">font-size: 11px;</span>
+      <span class="s0">color: var(--muted);</span>
+      <span class="s0">text-align: center;</span>
+      <span class="s0">opacity: 0.8;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.meta-pill {</span>
+      <span class="s0">display: inline-flex;</span>
+      <span class="s0">gap: 6px;</span>
+      <span class="s0">align-items: center;</span>
+      <span class="s0">padding: 3px 9px;</span>
+      <span class="s0">border-radius: 999px;</span>
+      <span class="s0">background: rgba(15, 23, 42, 0.9);</span>
+      <span class="s0">border: 1px solid rgba(148, 163, 184, 0.35);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.meta-pill span {</span>
+      <span class="s0">font-size: 10px;</span>
+      <span class="s0">text-transform: uppercase;</span>
+      <span class="s0">letter-spacing: 0.12em;</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.global-error {</span>
+      <span class="s0">margin-bottom: 10px;</span>
+      <span class="s0">font-size: 12px;</span>
+      <span class="s0">color: var(--error);</span>
+      <span class="s0">background: rgba(248, 113, 113, 0.12);</span>
+      <span class="s0">border-radius: 10px;</span>
+      <span class="s0">padding: 6px 10px;</span>
+      <span class="s0">border: 1px solid rgba(248, 113, 113, 0.6);</span>
+    <span class="s0">}</span>
+
+    <span class="s0">.info-msg {</span>
+      <span class="s0">margin-bottom: 10px;</span>
+      <span class="s0">font-size: 12px;</span>
+      <span class="s0">color: #22c55e;</span>
+      <span class="s0">background: rgba(34, 197, 94, 0.12);</span>
+      <span class="s0">border-radius: 10px;</span>
+      <span class="s0">padding: 6px 10px;</span>
+      <span class="s0">border: 1px solid rgba(34, 197, 94, 0.6);</span>
+    <span class="s0">}</span>
+  <span class="s0">&lt;/</span><span class="s2">style</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">head</span><span class="s0">&gt;</span>
+<span class="s0">&lt;</span><span class="s2">body</span><span class="s0">&gt;</span>
+  <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;bg-map&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+  <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;bg-grid&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+  <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;login-wrapper&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- LEFT SIDE (hero panel) --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">section </span><span class="s1">class</span><span class="s3">=&quot;hero-panel&quot;</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;badge&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;badge-ping&quot;</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;badge-dot&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;badge-text&quot;</span><span class="s0">&gt;Live • Geo Location&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+      <span class="s0">&lt;</span><span class="s2">h1 </span><span class="s1">class</span><span class="s3">=&quot;hero-title&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">GIS&lt;</span><span class="s2">span</span><span class="s0">&gt;&lt;/</span><span class="s2">span</span><span class="s0">&gt; Access</span>
+      <span class="s0">&lt;/</span><span class="s2">h1</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;</span><span class="s2">p </span><span class="s1">class</span><span class="s3">=&quot;hero-subtitle&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">p</span><span class="s0">&gt;</span>
+
+      <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-stats&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-pill&quot;</span><span class="s0">&gt;# Realtime map tiles&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-pill&quot;</span><span class="s0">&gt;# Indoor &amp; outdoor GIS&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-pill&quot;</span><span class="s0">&gt;# Role-based access&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+      <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-map-card&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-map-header&quot;</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-map-title&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;hero-map-title-dot&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">span</span><span class="s0">&gt;Operational Layers&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-map-toolbar&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;toolbar-btn&quot;</span><span class="s0">&gt;+&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;toolbar-btn&quot;</span><span class="s0">&gt;−&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;toolbar-btn&quot;</span><span class="s0">&gt;☰&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-map&quot;</span><span class="s0">&gt;</span>
+  <span class="s0">&lt;</span><span class="s2">iframe</span>
+    <span class="s1">src</span><span class="s3">=&quot;https://www.google.com/maps?q=India&amp;t=k&amp;z=4&amp;output=embed&quot;</span>
+    <span class="s1">loading</span><span class="s3">=&quot;lazy&quot;</span>
+    <span class="s1">referrerpolicy</span><span class="s3">=&quot;no-referrer-when-downgrade&quot;</span>
+    <span class="s1">allowfullscreen</span><span class="s0">&gt;</span>
+  <span class="s0">&lt;/</span><span class="s2">iframe</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;hero-map-footer&quot;</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div</span><span class="s0">&gt; &lt;</span><span class="s2">strong</span><span class="s0">&gt;&lt;/</span><span class="s2">strong</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div</span><span class="s0">&gt; &lt;</span><span class="s2">strong</span><span class="s0">&gt;&lt;/</span><span class="s2">strong</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">section</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- RIGHT SIDE: LOGIN FORM --&gt;</span>
+    <span class="s0">&lt;</span><span class="s2">section </span><span class="s1">class</span><span class="s3">=&quot;card&quot;</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;card-header&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;card-logo&quot;</span><span class="s0">&gt;🌐&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;card-title&quot;</span><span class="s0">&gt;WELCOME TO GIS ACCESS&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;card-subtitle&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+      <span class="s0">{% if error %}</span>
+      <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;global-error&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">{{ error }}</span>
+      <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+      <span class="s0">{% endif %}</span>
+
+      <span class="s0">{% if info %}</span>
+      <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;info-msg&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">{{ info }}</span>
+      <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+      <span class="s0">{% endif %}</span>
+
+      <span class="s0">&lt;</span><span class="s2">form </span><span class="s1">class</span><span class="s3">=&quot;form&quot; </span><span class="s1">method</span><span class="s3">=&quot;post&quot; </span><span class="s1">id</span><span class="s3">=&quot;loginForm&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">{% if otp_sent %}</span>
+          <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;hidden&quot; </span><span class="s1">name</span><span class="s3">=&quot;step&quot; </span><span class="s1">value</span><span class="s3">=&quot;verify_otp&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">{% else %}</span>
+          <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;hidden&quot; </span><span class="s1">name</span><span class="s3">=&quot;step&quot; </span><span class="s1">value</span><span class="s3">=&quot;send_otp&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">{% endif %}</span>
+
+        <span class="s4">&lt;!-- Email --&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;field&quot;</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;field-label-row&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">label </span><span class="s1">for</span><span class="s3">=&quot;email&quot; </span><span class="s1">class</span><span class="s3">=&quot;field-label&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;field-helper&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;field-input-wrap&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;field-icon&quot;</span><span class="s0">&gt;📧&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input</span>
+              <span class="s1">id</span><span class="s3">=&quot;email&quot;</span>
+              <span class="s1">name</span><span class="s3">=&quot;email&quot;</span>
+              <span class="s1">type</span><span class="s3">=&quot;email&quot;</span>
+              <span class="s1">placeholder</span><span class="s3">=&quot;&quot;</span>
+              <span class="s1">class</span><span class="s3">=&quot;field-input&quot;</span>
+              <span class="s1">value</span><span class="s3">=&quot;{{ email }}&quot;</span>
+              <span class="s1">{% if otp_sent %}readonly{% endif %}</span>
+              <span class="s1">required</span>
+            <span class="s0">/&gt;</span>
+          <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+        <span class="s0">{% if otp_sent %}</span>
+        <span class="s4">&lt;!-- OTP FIELD --&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;field&quot;</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;field-label-row&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">label </span><span class="s1">for</span><span class="s3">=&quot;otp&quot; </span><span class="s1">class</span><span class="s3">=&quot;field-label&quot;</span><span class="s0">&gt;OTP&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;field-helper&quot;</span><span class="s0">&gt;Check your email inbox&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;field-input-wrap&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;field-icon&quot;</span><span class="s0">&gt;🔑&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input</span>
+              <span class="s1">id</span><span class="s3">=&quot;otp&quot;</span>
+              <span class="s1">name</span><span class="s3">=&quot;otp&quot;</span>
+              <span class="s1">type</span><span class="s3">=&quot;text&quot;</span>
+              <span class="s1">placeholder</span><span class="s3">=&quot;Enter 6-digit OTP&quot;</span>
+              <span class="s1">class</span><span class="s3">=&quot;field-input&quot;</span>
+              <span class="s1">required</span>
+            <span class="s0">/&gt;</span>
+          <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+        <span class="s0">{% endif %}</span>
+
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;field-row&quot;</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">label </span><span class="s1">class</span><span class="s3">=&quot;checkbox-wrap&quot;</span><span class="s0">&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">input </span><span class="s1">type</span><span class="s3">=&quot;checkbox&quot; </span><span class="s1">id</span><span class="s3">=&quot;remember&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;</span><span class="s2">span</span><span class="s0">&gt;Remember this device&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;/</span><span class="s2">label</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">a </span><span class="s1">href</span><span class="s3">=&quot;{{ url_for('forgot_password') }}&quot; </span><span class="s1">class</span><span class="s3">=&quot;link&quot;</span><span class="s0">&gt;Forgot password?&lt;/</span><span class="s2">a</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;</span><span class="s2">button </span><span class="s1">class</span><span class="s3">=&quot;btn-primary&quot; </span><span class="s1">type</span><span class="s3">=&quot;submit&quot; </span><span class="s1">id</span><span class="s3">=&quot;loginBtn&quot;</span><span class="s0">&gt;</span>
+          <span class="s0">{% if otp_sent %}</span>
+            <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;btn-text-default&quot;</span><span class="s0">&gt;Verify &amp; Login&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">{% else %}</span>
+            <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;btn-text-default&quot;</span><span class="s0">&gt;Send OTP&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">{% endif %}</span>
+          <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;btn-text-loading&quot;</span><span class="s0">&gt;Signing in...&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">span </span><span class="s1">class</span><span class="s3">=&quot;btn-spinner&quot;</span><span class="s0">&gt;&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">button</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;/</span><span class="s2">form</span><span class="s0">&gt;</span>
+
+      <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;card-footer&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">Not registered?</span>
+        <span class="s0">&lt;</span><span class="s2">a </span><span class="s1">href</span><span class="s3">=&quot;{{ url_for('signup') }}&quot;</span><span class="s0">&gt;Signup Account&lt;/</span><span class="s2">a</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+      <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;meta-info&quot;</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;</span><span class="s2">div </span><span class="s1">class</span><span class="s3">=&quot;meta-pill&quot;</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">span</span><span class="s0">&gt;GIS&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">span</span><span class="s0">&gt;•&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+          <span class="s0">&lt;</span><span class="s2">span</span><span class="s0">&gt;WMS / WFS / WMTS&lt;/</span><span class="s2">span</span><span class="s0">&gt;</span>
+        <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+      <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+    <span class="s0">&lt;/</span><span class="s2">section</span><span class="s0">&gt;</span>
+  <span class="s0">&lt;/</span><span class="s2">div</span><span class="s0">&gt;</span>
+
+  <span class="s0">&lt;</span><span class="s2">script</span><span class="s0">&gt;</span>
+    <span class="s0">const loginForm = document.getElementById(&quot;loginForm&quot;);</span>
+    <span class="s0">const loginBtn = document.getElementById(&quot;loginBtn&quot;);</span>
+    <span class="s0">const textDefault = loginBtn.querySelector(&quot;.btn-text-default&quot;);</span>
+    <span class="s0">const textLoading = loginBtn.querySelector(&quot;.btn-text-loading&quot;);</span>
+    <span class="s0">const spinner = loginBtn.querySelector(&quot;.btn-spinner&quot;);</span>
+
+    <span class="s0">loginForm.addEventListener(&quot;submit&quot;, function () {</span>
+      <span class="s0">loginBtn.disabled = true;</span>
+      <span class="s0">textDefault.style.display = &quot;none&quot;;</span>
+      <span class="s0">textLoading.style.display = &quot;inline-flex&quot;;</span>
+      <span class="s0">spinner.style.display = &quot;inline-flex&quot;;</span>
+    <span class="s0">});</span>
+  <span class="s0">&lt;/</span><span class="s2">script</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">body</span><span class="s0">&gt;</span>
+<span class="s0">&lt;/</span><span class="s2">html</span><span class="s0">&gt;</span></pre>
+</body>
+</html>
